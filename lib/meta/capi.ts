@@ -6,8 +6,8 @@ import { createHash } from "node:crypto";
  * con los mismos nombres de evento y el mismo event_id, así Meta los cuenta
  * una vez y los recibe aunque haya bloqueadores o iOS.
  *
- * A diferencia de Sinapsis, aquí se mandan también IP, user agent,
- * external_id y nombre hasheado, que suben la calidad de coincidencia (EMQ).
+ * Se mandan correo y teléfono hasheados, IP, user agent y external_id para la
+ * coincidencia. El nombre NO se manda (ni hasheado), por pedido del cliente.
  *
  * META_TEST_EVENT_CODE (opcional): mientras exista, los eventos van a la
  * pestaña "Probar eventos" del Administrador de eventos. Quitarla al terminar.
@@ -44,11 +44,9 @@ export async function sendMetaEvent({ eventName, eventId, eventSourceUrl, eventD
   }
 
   const telefono = userData.phone?.replace(/\D/g, "");
-  const primerNombre = userData.nombre?.trim().split(/\s+/)[0];
   const user_data: Record<string, unknown> = {
     ...(userData.email && { em: [hash(userData.email)] }),
     ...(telefono && { ph: [hash(telefono)] }),
-    ...(primerNombre && { fn: [hash(primerNombre)] }),
     ...(userData.externalId && { external_id: [hash(userData.externalId)] }),
     country: [hash("pe")],
     ...(userData.fbp && { fbp: userData.fbp }),

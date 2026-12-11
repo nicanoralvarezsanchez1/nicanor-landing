@@ -28,7 +28,7 @@ import {
   type Situacion,
   type Urgencia,
 } from "@/lib/leads/opciones";
-import { nombreFormularioMeta, rutaMeta } from "@/lib/meta/neutral";
+import { EVENTO_CALIFICADO, nombreFormularioMeta, rutaMeta } from "@/lib/meta/neutral";
 import { eventIds, getAttribution, trackMetaPixelCustomEvent, trackMetaPixelEvent } from "@/lib/meta/pixel";
 
 const TOTAL = 6;
@@ -101,6 +101,9 @@ export function ConsejeriaForm() {
       );
     } else {
       trackMetaPixelCustomEvent("LeadNoCalificado", { ruta: rutaMeta("consejeria"), nivel: res.nivel });
+    }
+    if (res.nivel === "calificado") {
+      trackMetaPixelCustomEvent(EVENTO_CALIFICADO, {}, eventIds.prospecto(leadId.current));
     }
     setResultado({ optimizar: res.optimizar });
     setPaso(TOTAL);

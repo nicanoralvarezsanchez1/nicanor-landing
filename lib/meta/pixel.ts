@@ -18,15 +18,17 @@ export function trackMetaPixelEvent(eventName: string, params?: Record<string, u
   else window.fbq("track", eventName, params);
 }
 
-/** Evento personalizado (fbq "trackCustom"). */
-export function trackMetaPixelCustomEvent(eventName: string, params?: Record<string, unknown>) {
+/** Evento personalizado (fbq "trackCustom"). Con eventId se une con el del servidor. */
+export function trackMetaPixelCustomEvent(eventName: string, params?: Record<string, unknown>, eventId?: string) {
   if (typeof window === "undefined" || !window.fbq) return;
-  window.fbq("trackCustom", eventName, params);
+  if (eventId) window.fbq("trackCustom", eventName, params ?? {}, { eventID: eventId });
+  else window.fbq("trackCustom", eventName, params);
 }
 
 /** IDs de evento deterministas: el pixel y el servidor generan el mismo y Meta cuenta uno. */
 export const eventIds = {
   lead: (leadId: string) => `lead-${leadId}`,
+  prospecto: (leadId: string) => `prospecto-${leadId}`,
   schedule: (leadId: string) => `schedule-${leadId}`,
   purchase: (leadId: string) => `purchase-${leadId}`,
 };

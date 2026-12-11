@@ -26,7 +26,7 @@ import {
   type Perfil,
   type QuienBusca,
 } from "@/lib/leads/opciones";
-import { nombreFormularioMeta, rutaMeta } from "@/lib/meta/neutral";
+import { EVENTO_CALIFICADO, nombreFormularioMeta, rutaMeta } from "@/lib/meta/neutral";
 import { eventIds, getAttribution, trackMetaPixelCustomEvent, trackMetaPixelEvent } from "@/lib/meta/pixel";
 import s from "./diagnostico.module.css";
 
@@ -125,6 +125,9 @@ export function Diagnostico() {
       );
     } else {
       trackMetaPixelCustomEvent("LeadNoCalificado", { ruta: rutaMeta("diagnostico"), nivel: res.nivel });
+    }
+    if (res.nivel === "calificado") {
+      trackMetaPixelCustomEvent(EVENTO_CALIFICADO, {}, eventIds.prospecto(leadId.current));
     }
     trackMetaPixelCustomEvent("FormularioCompletado", { ruta: rutaMeta("diagnostico") });
     setOptimizar(res.optimizar);

@@ -2,7 +2,7 @@
 
 import { after } from "next/server";
 import { headers } from "next/headers";
-import { nombreFormularioMeta, rutaMeta } from "@/lib/meta/neutral";
+import { EVENTO_CALIFICADO, nombreFormularioMeta, rutaMeta } from "@/lib/meta/neutral";
 import { sendMetaEvent } from "@/lib/meta/capi";
 import { nivelConsejeria, nivelDiagnostico, optimizarConMeta } from "@/lib/leads/calificacion";
 import { almacenamiento, getLead, insertLead, logEstado, updateLead, type LeadInsert, type LeadRow } from "@/lib/leads/store";
@@ -185,6 +185,17 @@ async function cerrarLead(lead: LeadRow, campos: Partial<LeadRow>, nivel: Nivel)
           ruta: rutaMeta(lead.ruta),
           nivel,
         },
+        userData: userDataDe(lead),
+      }),
+    );
+  }
+  // Evento propio para el prospecto calificado: sin parámetros, solo el hecho.
+  if (nivel === "calificado") {
+    after(() =>
+      sendMetaEvent({
+        eventName: EVENTO_CALIFICADO,
+        eventId: `prospecto-${lead.id}`,
+        eventSourceUrl: lead.event_source_url,
         userData: userDataDe(lead),
       }),
     );

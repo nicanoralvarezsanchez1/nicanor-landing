@@ -118,7 +118,7 @@ export function ConsejeriaForm() {
 
       {paso === 0 && (
         <form className={s.pantalla} onSubmit={enviarContacto} noValidate>
-          <p className={s.subtitulo}>Gratuita · 20 minutos por videollamada</p>
+          <p className={s.subtitulo}>Gratuita · 15 minutos por videollamada</p>
           <CamposFrase valor={contacto} onCambio={setContacto} />
           {error && <p className={s.error} role="alert">{error}</p>}
           <button className="btn btn-bloque" type="submit" disabled={enviando}>
@@ -183,7 +183,7 @@ export function ConsejeriaForm() {
             <li>{r.urgencia}</li>
           </ul>
           <p className={s.ayuda}>
-            Nicanor revisa tu caso y coordina contigo la sesión de orientación (20 minutos, gratuita) por WhatsApp.
+            Nicanor revisa tu caso y coordina contigo la sesión de orientación (15 minutos, gratuita) por WhatsApp.
           </p>
           <RedireccionWhatsapp
             segundos={10}

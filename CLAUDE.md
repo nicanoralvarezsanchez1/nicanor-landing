@@ -3,7 +3,7 @@
 Embudo de captación de Nicanor Álvarez (psicólogo católico, Lima). Dos rutas que guardan contactos,
 los califican y avisan a Meta para que las campañas optimicen hacia quien sí agenda y se vuelve paciente.
 
-- `/` · Sesión de consejería de pareja gratuita (30 min). Formulario por pasos: contacto → situación →
+- `/` · Sesión de consejería de pareja gratuita (15 min). Formulario por pasos: contacto → situación →
   qué pasa → quién busca ayuda → urgencia → disposición a invertir → Calendly.
 - `/diagnostico` · Autodiagnóstico de 5 preguntas → contacto → quién busca → disposición → resultado con perfil y Calendly.
 - `/admin` · Panel de contactos con contraseña (`ADMIN_PASSWORD`): nivel, estado, notas, WhatsApp, CSV.

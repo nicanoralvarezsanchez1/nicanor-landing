@@ -72,7 +72,7 @@ function FotoMovil({ src, alt, retrato }: { src: string; alt: string; retrato?: 
 export default function ConsejeriaPage() {
   return (
     <>
-      <VistaContenido nombre="Landing Consejería Nicanor" />
+      <VistaContenido nombre="Pagina agenda" />
       <Aparecer />
 
       <main>

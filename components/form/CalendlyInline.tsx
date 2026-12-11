@@ -35,7 +35,7 @@ export function CalendlyInline({ leadId, nombre, email }: { leadId: string; nomb
       const evento = (e.data as { event?: string } | null)?.event;
       if (evento !== "calendly.event_scheduled" || disparado.current) return;
       disparado.current = true;
-      trackMetaPixelEvent("Schedule", { content_name: "Orientación gratuita Nicanor" }, eventIds.schedule(leadId));
+      trackMetaPixelEvent("Schedule", { content_name: "Reunion inicial" }, eventIds.schedule(leadId));
       void marcarAgendado(leadId);
       setAgendado(true);
     }

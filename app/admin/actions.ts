@@ -5,6 +5,7 @@ import { cookies } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { ADMIN_SESSION_COOKIE, verifyAdminSessionToken } from "@/lib/admin/auth";
 import { sendMetaEvent } from "@/lib/meta/capi";
+import { rutaMeta } from "@/lib/meta/neutral";
 import { ESTADOS, type Estado } from "@/lib/leads/opciones";
 import { getLead, logEstado, updateLead, type LeadRow } from "@/lib/leads/store";
 
@@ -47,7 +48,7 @@ export async function cambiarEstado(leadId: string, estado: Estado) {
         eventName: "Schedule",
         eventId: `schedule-${leadId}`,
         eventSourceUrl: lead.event_source_url,
-        eventData: { content_name: "Orientación gratuita Nicanor", ruta: lead.ruta, nivel: lead.nivel, origen_evento: "panel" },
+        eventData: { content_name: "Reunion inicial", ruta: rutaMeta(lead.ruta), nivel: lead.nivel, origen_evento: "panel" },
         userData: userData(lead),
       });
     }
@@ -59,8 +60,8 @@ export async function cambiarEstado(leadId: string, estado: Estado) {
         eventData: {
           value: Number(process.env.PURCHASE_VALUE_PEN || 600),
           currency: "PEN",
-          content_name: "Programa terapéutico Nicanor",
-          ruta: lead.ruta,
+          content_name: "Programa mensual",
+          ruta: rutaMeta(lead.ruta),
           nivel: lead.nivel,
         },
         userData: userData(lead),

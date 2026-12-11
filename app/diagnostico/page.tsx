@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function DiagnosticoPage() {
   return (
     <div className={s.split}>
-      <VistaContenido nombre="Diagnóstico Nicanor" />
+      <VistaContenido nombre="Pagina test" />
       <div className={s.panel}>
         <Image src="/fotos/tazas-mesa.jpg" alt="Dos tazas humeantes sobre la mesa de la cocina por la mañana, junto a pan, fruta y un rosario, mientras las manos de un matrimonio se tocan" fill sizes="(min-width: 1000px) 50vw, 100vw" priority />
       </div>

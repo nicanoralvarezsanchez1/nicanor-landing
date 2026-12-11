@@ -2,6 +2,7 @@
 
 import { after } from "next/server";
 import { headers } from "next/headers";
+import { nombreFormularioMeta, rutaMeta } from "@/lib/meta/neutral";
 import { sendMetaEvent } from "@/lib/meta/capi";
 import { nivelConsejeria, nivelDiagnostico, optimizarConMeta } from "@/lib/leads/calificacion";
 import { almacenamiento, getLead, insertLead, logEstado, updateLead, type LeadInsert, type LeadRow } from "@/lib/leads/store";
@@ -180,12 +181,9 @@ async function cerrarLead(lead: LeadRow, campos: Partial<LeadRow>, nivel: Nivel)
         eventId: `lead-${lead.id}`,
         eventSourceUrl: lead.event_source_url,
         eventData: {
-          content_name: lead.ruta === "diagnostico" ? "Diagnóstico Nicanor" : "Consejería Nicanor",
-          ruta: lead.ruta,
+          content_name: nombreFormularioMeta(lead.ruta),
+          ruta: rutaMeta(lead.ruta),
           nivel,
-          ...(campos.perfil || lead.perfil ? { perfil: campos.perfil ?? lead.perfil } : {}),
-          ...(campos.urgencia ? { urgencia: campos.urgencia } : {}),
-          disposicion: campos.disposicion,
         },
         userData: userDataDe(lead),
       }),
@@ -276,7 +274,7 @@ export async function marcarAgendado(leadId: string): Promise<{ ok: boolean }> {
       eventName: "Schedule",
       eventId: `schedule-${leadId}`,
       eventSourceUrl: lead.event_source_url,
-      eventData: { content_name: "Orientación gratuita Nicanor", ruta: lead.ruta, nivel: lead.nivel },
+      eventData: { content_name: "Reunion inicial", ruta: rutaMeta(lead.ruta), nivel: lead.nivel },
       userData: userDataDe(lead),
     }),
   );

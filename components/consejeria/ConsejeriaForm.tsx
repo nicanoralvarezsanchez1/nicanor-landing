@@ -28,6 +28,7 @@ import {
   type Situacion,
   type Urgencia,
 } from "@/lib/leads/opciones";
+import { nombreFormularioMeta, rutaMeta } from "@/lib/meta/neutral";
 import { eventIds, getAttribution, trackMetaPixelCustomEvent, trackMetaPixelEvent } from "@/lib/meta/pixel";
 
 const TOTAL = 6;
@@ -73,7 +74,7 @@ export function ConsejeriaForm() {
     setEnviando(false);
     if (!res.ok) return setError(res.error);
     leadId.current = res.id;
-    trackMetaPixelCustomEvent("ContactoGuardado", { ruta: "consejeria" });
+    trackMetaPixelCustomEvent("ContactoGuardado", { ruta: rutaMeta("consejeria") });
     setPaso(1);
   }
 
@@ -95,11 +96,11 @@ export function ConsejeriaForm() {
     if (res.optimizar) {
       trackMetaPixelEvent(
         "Lead",
-        { content_name: "Consejería Nicanor", ruta: "consejeria", nivel: res.nivel, urgencia: datos.urgencia, disposicion },
+        { content_name: nombreFormularioMeta("consejeria"), ruta: rutaMeta("consejeria"), nivel: res.nivel },
         eventIds.lead(leadId.current),
       );
     } else {
-      trackMetaPixelCustomEvent("LeadNoCalificado", { ruta: "consejeria", nivel: res.nivel });
+      trackMetaPixelCustomEvent("LeadNoCalificado", { ruta: rutaMeta("consejeria"), nivel: res.nivel });
     }
     setResultado({ optimizar: res.optimizar });
     setPaso(TOTAL);

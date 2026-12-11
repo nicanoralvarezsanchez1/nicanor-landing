@@ -26,6 +26,7 @@ import {
   type Perfil,
   type QuienBusca,
 } from "@/lib/leads/opciones";
+import { nombreFormularioMeta, rutaMeta } from "@/lib/meta/neutral";
 import { eventIds, getAttribution, trackMetaPixelCustomEvent, trackMetaPixelEvent } from "@/lib/meta/pixel";
 import s from "./diagnostico.module.css";
 
@@ -65,7 +66,7 @@ export function Diagnostico() {
   const primerNombre = contacto.nombre.trim().split(/\s+/)[0];
 
   function empezar() {
-    trackMetaPixelCustomEvent("InicioDiagnostico");
+    trackMetaPixelCustomEvent("InicioFormulario", { ruta: rutaMeta("diagnostico") });
     setPantalla({ tipo: "pregunta", i: 0 });
   }
 
@@ -104,7 +105,7 @@ export function Diagnostico() {
       alertaIndividual: Boolean(res.alertaIndividual),
       alertaCrisis: Boolean(res.alertaCrisis),
     });
-    trackMetaPixelCustomEvent("ContactoGuardado", { ruta: "diagnostico" });
+    trackMetaPixelCustomEvent("ContactoGuardado", { ruta: rutaMeta("diagnostico") });
     setPantalla({ tipo: "quien" });
   }
 
@@ -119,13 +120,13 @@ export function Diagnostico() {
     if (res.optimizar) {
       trackMetaPixelEvent(
         "Lead",
-        { content_name: "Diagnóstico Nicanor", ruta: "diagnostico", nivel: res.nivel, perfil: diag?.perfil, disposicion: d },
+        { content_name: nombreFormularioMeta("diagnostico"), ruta: rutaMeta("diagnostico"), nivel: res.nivel },
         eventIds.lead(leadId.current),
       );
     } else {
-      trackMetaPixelCustomEvent("LeadNoCalificado", { ruta: "diagnostico", nivel: res.nivel });
+      trackMetaPixelCustomEvent("LeadNoCalificado", { ruta: rutaMeta("diagnostico"), nivel: res.nivel });
     }
-    trackMetaPixelCustomEvent("DiagnosticoCompletado", { perfil: diag?.perfil });
+    trackMetaPixelCustomEvent("FormularioCompletado", { ruta: rutaMeta("diagnostico") });
     setOptimizar(res.optimizar);
     setPantalla({ tipo: "resultado" });
     window.scrollTo({ top: 0, behavior: "smooth" });

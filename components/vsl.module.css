@@ -161,9 +161,28 @@
   cursor: pointer;
 }
 
-@media (max-width: 480px) {
-  .vsl { border-width: 3px; box-shadow: 7px 8px 0 -2px var(--primario); }
-  .sonido { gap: 9px; padding: 8px 14px 8px 8px; }
-  .sonidoIcono { width: 32px; height: 32px; }
-  .play { width: 58px; height: 58px; }
+/* Celular: el video va de borde a borde (más grande, sin marco) y la etiqueta en una línea. */
+@media (max-width: 699px) {
+  .area { margin: 0 -20px 24px; }
+  .etiqueta {
+    padding: 0 20px;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    white-space: nowrap;
+  }
+  .vsl {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .sonido { gap: 8px; padding: 7px 14px 7px 7px; }
+  .sonidoIcono { width: 30px; height: 30px; }
+  .sonidoIcono svg { width: 18px; height: 18px; }
+  .sonidoTexto { font-size: 13.5px; }
+  .play { width: 56px; height: 56px; }
+  .play svg { width: 26px; height: 26px; }
+  .fin { gap: 10px; padding: 14px; }
+  .finTitulo { font-size: 19px; }
+  .finCta { padding: 10px 20px; font-size: 15px; }
+  .repetir { font-size: 14px; }
 }

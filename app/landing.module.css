@@ -30,7 +30,7 @@
 /* ---------- Primera pantalla ---------- */
 .hero { padding: 4px 0 72px; }
 .hero .fotoMovil { aspect-ratio: 16 / 10; margin-bottom: 28px; }
-.h1 { font-size: clamp(30px, 8.4vw, 46px); line-height: 1.04; letter-spacing: -0.035em; max-width: 17ch; text-wrap: balance; }
+.h1 { font-size: clamp(26px, 8vw, 46px); line-height: 1.04; letter-spacing: -0.035em; max-width: 20ch; text-wrap: balance; }
 .bajada { margin: 16px 0 24px; font-size: 17px; line-height: 1.5; max-width: 46ch; }
 
 /* ---------- Secciones de la columna ---------- */

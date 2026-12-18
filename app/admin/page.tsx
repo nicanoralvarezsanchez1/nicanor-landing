@@ -4,12 +4,13 @@ import { whatsappLink } from "@/lib/config";
 import { ESTADO_LABEL, PERFIL_INFO, type Perfil } from "@/lib/leads/opciones";
 import { almacenamiento, listLeads, type LeadRow } from "@/lib/leads/store";
 import { Notas, Salir, SelectorEstado } from "./Controles";
+import { correoDeLaCuenta, googleConfigurado } from "@/lib/google/calendar";
 import s from "./admin.module.css";
 
 export const metadata: Metadata = { title: "Panel · Nicanor Álvarez", robots: { index: false } };
 export const dynamic = "force-dynamic";
 
-type Filtros = { ruta?: string; nivel?: string; estado?: string; q?: string };
+type Filtros = { ruta?: string; nivel?: string; estado?: string; q?: string; google?: string };
 
 const fecha = (iso: string) =>
   new Date(iso).toLocaleString("es-PE", { timeZone: "America/Lima", day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
@@ -39,6 +40,13 @@ function filtrar(leads: LeadRow[], f: Filtros) {
 
 export default async function AdminPage({ searchParams }: { searchParams: Promise<Filtros> }) {
   const f = await searchParams;
+  const cuentaGoogle = googleConfigurado() ? await correoDeLaCuenta().catch(() => null) : null;
+  const avisoGoogle: Record<string, string> = {
+    conectado: "Listo: tu Google Calendar quedó conectado.",
+    error: "No se pudo conectar Google Calendar. Vuelve a intentarlo.",
+    "sin-token": "Google no entregó el permiso completo. Vuelve a intentarlo.",
+    "sin-claves": "Faltan las claves de Google en Vercel (GOOGLE_CLIENT_ID y GOOGLE_CLIENT_SECRET).",
+  };
   const todos = await listLeads();
   const leads = filtrar(todos, f);
 
@@ -81,12 +89,27 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
     .sort((a, b) => b.cal - a.cal || b.n - a.n);
 
   const enlace = (cambio: Filtros) => {
-    const p = new URLSearchParams(Object.entries({ ...f, ...cambio }).filter(([, v]) => v) as [string, string][]);
+    const p = new URLSearchParams(Object.entries({ ...f, google: undefined, ...cambio }).filter(([, v]) => v) as [string, string][]);
     return `/admin${p.size ? `?${p}` : ""}`;
   };
 
   return (
     <main className={s.panel}>
+      <section className={s.google}>
+        <div>
+          <strong>Google Calendar</strong>
+          <p>
+            {cuentaGoogle
+              ? `Conectado: ${cuentaGoogle}. Las citas de la web se crean en este calendario.`
+              : "Sin conectar. Conéctalo para que la web muestre tus horarios libres y cree las citas con Google Meet."}
+          </p>
+          {f.google && avisoGoogle[f.google] && <p className={s.googleAviso}>{avisoGoogle[f.google]}</p>}
+        </div>
+        <a className={cuentaGoogle ? "btn btn-claro" : "btn"} href="/admin/google/conectar">
+          {cuentaGoogle ? "Volver a conectar" : "Conectar Google Calendar"}
+        </a>
+      </section>
+
       <header className={s.top}>
         <div>
           <h1>Contactos</h1>

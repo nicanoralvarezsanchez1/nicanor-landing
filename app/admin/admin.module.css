@@ -66,3 +66,9 @@
   .buscar input { width: 100%; }
   .detalle dl { grid-template-columns: 1fr; }
 }
+
+/* Conexión con Google Calendar */
+.google { display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; align-items: center; padding: 16px 18px; margin-bottom: 22px; background: var(--papel); border-left: 4px solid var(--primario); }
+.google strong { display: block; font-size: 16px; color: var(--tinta); margin-bottom: 2px; }
+.google p { font-size: 14px; color: var(--tinta-suave); margin: 0; max-width: 60ch; }
+.google .googleAviso { margin-top: 6px; color: var(--noche); font-weight: 600; }

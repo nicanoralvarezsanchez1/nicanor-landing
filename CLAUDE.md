@@ -15,6 +15,7 @@ los califican y avisan a Meta para que las campañas optimicen hacia quien sí a
 - Meta: pixel (`lib/meta/pixel.ts`) + API de Conversiones (`lib/meta/capi.ts`) con el mismo `event_id`
   (`lead-<id>`, `schedule-<id>`, `purchase-<id>`). Lead solo para calificado y tibio; frío ⇒ `LeadNoCalificado`.
   Schedule al agendar en Calendly o al marcar "agendó" en el panel; Purchase al marcar "paciente".
+- Reglas de agenda propia (Google Calendar): `lib/google/reglas.ts` (horarios, descanso 13–15, 3 días, máx. 7 por día, 3 h de anticipación). El selector de horarios debe usar `horariosDisponibles` y `sePuedeAgendar`.
 - Sin Supabase configurado, en desarrollo los contactos se guardan en memoria (`lib/leads/store.ts`).
 
 ## Convenciones

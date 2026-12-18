@@ -5,6 +5,8 @@ import { BarraMovil } from "@/components/BarraMovil";
 import { ConsejeriaForm } from "@/components/consejeria/ConsejeriaForm";
 import { Frases } from "@/components/Frases";
 import { PanelFotos, type FotoPanel } from "@/components/PanelFotos";
+import { Vsl } from "@/components/Vsl";
+import v from "@/components/vsl.module.css";
 import { VistaContenido } from "@/components/VistaContenido";
 import s from "./landing.module.css";
 
@@ -97,6 +99,10 @@ export default function ConsejeriaPage() {
                 Si estás pensando en separarte, esta sesión te ayuda a mirar la relación completa antes de decidir, ver qué está
                 pasando entre ustedes y darte una ruta a seguir en un proceso terapéutico.
               </p>
+              <div className={v.area}>
+                <p className={v.etiqueta}>Mira primero este video · 2 minutos</p>
+                <Vsl src="/vsl/vsl-nicanor.mp4" poster="/vsl/vsl-nicanor.jpg" />
+              </div>
               <ConsejeriaForm />
             </section>
 

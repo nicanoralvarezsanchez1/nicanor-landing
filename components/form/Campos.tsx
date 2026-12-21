@@ -179,3 +179,21 @@ export function CamposFrase({ valor, onCambio }: { valor: Contacto; onCambio: (c
     </p>
   );
 }
+
+/** Casilla breve de consentimiento. Obligatoria para dejar el contacto. */
+export function CasillaConsentimiento({ marcada, onCambio }: { marcada: boolean; onCambio: (v: boolean) => void }) {
+  return (
+    <label className={s.casilla}>
+      <input type="checkbox" checked={marcada} onChange={(e) => onCambio(e.target.checked)} />
+      <span>
+        Acepto que usen mis datos para contactarme, según la{" "}
+        <a href="/privacidad" target="_blank" rel="noopener noreferrer">
+          política de privacidad
+        </a>
+        .
+      </span>
+    </label>
+  );
+}
+
+export const ERROR_CONSENTIMIENTO = "Marca la casilla para continuar.";

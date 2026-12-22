@@ -261,7 +261,7 @@ export async function completarDiagnostico(
 
 /**
  * Se llama cuando Calendly avisa que la persona eligió horario. Marca el lead
- * como "agendó" y manda Schedule a Meta con el mismo event_id que el pixel.
+ * como "agendó". Es un registro interno: no se envía a Meta.
  */
 export async function marcarAgendado(leadId: string): Promise<{ ok: boolean }> {
   const lead = await getLead(leadId);
@@ -280,14 +280,5 @@ export async function marcarAgendado(leadId: string): Promise<{ ok: boolean }> {
     return { ok: false };
   }
 
-  after(() =>
-    sendMetaEvent({
-      eventName: "Schedule",
-      eventId: `schedule-${leadId}`,
-      eventSourceUrl: lead.event_source_url,
-      eventData: { content_name: "Reunion inicial", ruta: rutaMeta(lead.ruta), nivel: lead.nivel },
-      userData: userDataDe(lead),
-    }),
-  );
   return { ok: true };
 }

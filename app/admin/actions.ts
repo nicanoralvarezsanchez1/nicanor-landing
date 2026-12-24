@@ -30,7 +30,7 @@ const userData = (l: LeadRow) => ({
  * informan a Meta (API de Conversiones), así la campaña aprende quién agenda
  * y quién llega a venta, no solo quién deja sus datos:
  *  - "agendo" (si no lo registró Calendly)  → Schedule
-  * - "venta"                                → Purchase con el valor del programa
+ *  - "venta"                                → Purchase con el valor del programa
  */
 export async function cambiarEstado(leadId: string, estado: Estado) {
   await exigirSesion();

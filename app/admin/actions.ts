@@ -28,9 +28,9 @@ const userData = (l: LeadRow) => ({
 /**
  * Cambia el estado de un contacto. Los estados que importan para vender se
  * informan a Meta (API de Conversiones), así la campaña aprende quién agenda
- * y quién se vuelve paciente, no solo quién deja sus datos:
+ * y quién llega a venta, no solo quién deja sus datos:
  *  - "agendo" (si no lo registró Calendly)  → Schedule
- *  - "paciente"                             → Purchase con el valor del programa
+ *  - "venta"                                → Purchase con el valor del programa
  */
 export async function cambiarEstado(leadId: string, estado: Estado) {
   await exigirSesion();
@@ -38,7 +38,7 @@ export async function cambiarEstado(leadId: string, estado: Estado) {
   const lead = await getLead(leadId);
   if (!lead || lead.estado === estado) return { ok: true };
 
-  const marcarAgenda = (estado === "agendo" || estado === "asistio" || estado === "paciente") && !lead.agendado_at;
+  const marcarAgenda = (estado === "agendo" || estado === "asistio" || estado === "venta") && !lead.agendado_at;
   await updateLead(leadId, { estado, ...(marcarAgenda && { agendado_at: new Date().toISOString() }) });
   await logEstado(leadId, lead.estado, estado);
 
@@ -52,7 +52,7 @@ export async function cambiarEstado(leadId: string, estado: Estado) {
         userData: userData(lead),
       });
     }
-    if (estado === "paciente") {
+    if (estado === "venta") {
       await sendMetaEvent({
         eventName: "Purchase",
         eventId: `purchase-${leadId}`,

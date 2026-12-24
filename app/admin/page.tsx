@@ -57,7 +57,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
     { t: "Calificados", v: n((l) => l.nivel === "calificado") },
     { t: "Tibios", v: n((l) => l.nivel === "tibio") },
     { t: "Agendaron", v: n((l) => Boolean(l.agendado_at)) },
-    { t: "Ventas", v: n((l) => l.estado === "paciente") },
+    { t: "Ventas", v: n((l) => l.estado === "venta") },
   ];
 
   // Calidad por anuncio: qué anuncio (utm_content) trae calificados, agendas y ventas.
@@ -83,7 +83,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
         tib: c((l) => l.nivel === "tibio"),
         fri: c((l) => l.nivel === "frio"),
         ag: c((l) => Boolean(l.agendado_at)),
-        pac: c((l) => l.estado === "paciente"),
+        pac: c((l) => l.estado === "venta"),
       };
     })
     .sort((a, b) => b.cal - a.cal || b.n - a.n);

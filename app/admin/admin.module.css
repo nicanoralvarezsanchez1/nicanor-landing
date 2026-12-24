@@ -39,7 +39,7 @@
 .incompleto { background: var(--marfil-hondo); color: var(--tinta-suave); }
 .urgente { background: #f6e0e0; color: #7a1f1f; }
 .selectEstado { min-height: 36px; padding: 4px 8px; border: 1px solid var(--borde); border-radius: 8px; font: inherit; font-size: 14px; background: #fff; }
-.selectEstado[data-estado="paciente"] { border-color: var(--oliva); color: var(--oliva); font-weight: 600; }
+.selectEstado[data-estado="venta"] { border-color: var(--oliva); color: var(--oliva); font-weight: 600; }
 .wa { font-size: 14px; font-weight: 600; color: #fff; background: #1f8f4e; padding: 8px 12px; border-radius: 8px; text-decoration: none; }
 
 .detalle { margin-top: 8px; }

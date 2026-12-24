@@ -14,7 +14,7 @@ los califican y avisan a Meta para que las campañas optimicen hacia quien sí a
 - Calificación en el servidor (`lib/leads/calificacion.ts`): "Por ahora prefiero opciones gratuitas" ⇒ frío.
 - Meta: pixel (`lib/meta/pixel.ts`) + API de Conversiones (`lib/meta/capi.ts`) con el mismo `event_id`
   (`lead-<id>`, `schedule-<id>`, `purchase-<id>`). Lead solo para calificado y tibio; frío ⇒ `LeadNoCalificado`.
-  Schedule al agendar en Calendly o al marcar "agendó" en el panel; Purchase al marcar "venta" (valor interno `paciente`).
+  Schedule al agendar en Calendly o al marcar "agendó" en el panel; Purchase al marcar "venta".
 - Sin Supabase configurado, en desarrollo los contactos se guardan en memoria (`lib/leads/store.ts`).
 
 ## Convenciones

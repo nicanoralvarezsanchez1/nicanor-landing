@@ -186,7 +186,7 @@ export function CasillaConsentimiento({ marcada, onCambio }: { marcada: boolean;
     <label className={s.casilla}>
       <input type="checkbox" checked={marcada} onChange={(e) => onCambio(e.target.checked)} />
       <span>
-        Acepto que usen mis datos para contactarme, según la{" "}
+        Acepto que usen mis datos y respuestas sobre mi relación para contactarme y medir anuncios, según la{" "}
         <a href="/privacidad" target="_blank" rel="noopener noreferrer">
           política de privacidad
         </a>

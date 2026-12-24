@@ -4,13 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import Script from "next/script";
 import { marcarAgendado } from "@/app/actions";
 import { calendlyLink, whatsappLink } from "@/lib/config";
-import { eventIds, trackMetaPixelEvent } from "@/lib/meta/pixel";
 import s from "./form.module.css";
 
 /**
  * Calendly dentro de la página. Cuando la persona elige horario, Calendly
- * manda un postMessage "calendly.event_scheduled": ahí se dispara Schedule en
- * el pixel y en el servidor (mismo event_id) y el lead pasa a "agendó".
+ * manda un postMessage "calendly.event_scheduled": ahí el lead pasa a "agendó"
+ * en el panel. No se envía a Meta.
  */
 export function CalendlyInline({ leadId, nombre, email }: { leadId: string; nombre: string; email: string }) {
   const [agendado, setAgendado] = useState(false);
@@ -35,7 +34,6 @@ export function CalendlyInline({ leadId, nombre, email }: { leadId: string; nomb
       const evento = (e.data as { event?: string } | null)?.event;
       if (evento !== "calendly.event_scheduled" || disparado.current) return;
       disparado.current = true;
-      trackMetaPixelEvent("Schedule", { content_name: "Reunion inicial" }, eventIds.schedule(leadId));
       void marcarAgendado(leadId);
       setAgendado(true);
     }

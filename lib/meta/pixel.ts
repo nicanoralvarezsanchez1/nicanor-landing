@@ -29,8 +29,6 @@ export function trackMetaPixelCustomEvent(eventName: string, params?: Record<str
 export const eventIds = {
   lead: (leadId: string) => `lead-${leadId}`,
   prospecto: (leadId: string) => `prospecto-${leadId}`,
-  schedule: (leadId: string) => `schedule-${leadId}`,
-  purchase: (leadId: string) => `purchase-${leadId}`,
 };
 
 export function readCookie(name: string): string | null {

@@ -28,7 +28,7 @@ const userData = (l: LeadRow) => ({
 /**
  * Cambia el estado de un contacto. Los estados que importan para vender se
  * informan a Meta (API de Conversiones), así la campaña aprende quién agenda
- * y quién se vuelve paciente, no solo quién deja sus datos:
+ * y quién llega a venta, no solo quién deja sus datos:
  *  - "agendo" (si no lo registró Calendly)  → Schedule
  *  - "paciente"                             → Purchase con el valor del programa
  */

@@ -57,10 +57,10 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
     { t: "Calificados", v: n((l) => l.nivel === "calificado") },
     { t: "Tibios", v: n((l) => l.nivel === "tibio") },
     { t: "Agendaron", v: n((l) => Boolean(l.agendado_at)) },
-    { t: "Pacientes", v: n((l) => l.estado === "paciente") },
+    { t: "Ventas", v: n((l) => l.estado === "paciente") },
   ];
 
-  // Calidad por anuncio: qué anuncio (utm_content) trae calificados, agendas y pacientes.
+  // Calidad por anuncio: qué anuncio (utm_content) trae calificados, agendas y ventas.
   const fuenteDe = (l: LeadRow) =>
     l.utm_content
       ? l.utm_term
@@ -135,7 +135,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
       {todos.length > 0 && (
         <section className={s.anuncios}>
           <h2>Calidad por anuncio</h2>
-          <p>Qué anuncio y conjunto trae calificados, agendas y pacientes. «Sin anuncio» son visitas sin el nombre del anuncio en el enlace.</p>
+          <p>Qué anuncio y conjunto trae calificados, agendas y ventas. «Sin anuncio» son visitas sin el nombre del anuncio en el enlace.</p>
           <div className={s.tablaScroll}>
             <table>
               <thead>
@@ -146,7 +146,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
                   <th>Tibios</th>
                   <th>Fríos</th>
                   <th>Agendaron</th>
-                  <th>Pacientes</th>
+                  <th>Ventas</th>
                 </tr>
               </thead>
               <tbody>

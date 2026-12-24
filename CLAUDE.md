@@ -1,7 +1,7 @@
 # nicanor-landing
 
 Embudo de captación de Nicanor Álvarez (psicólogo católico, Lima). Dos rutas que guardan contactos,
-los califican y avisan a Meta para que las campañas optimicen hacia quien sí agenda y se vuelve paciente.
+los califican y avisan a Meta para que las campañas optimicen hacia quien sí agenda y termina en venta.
 
 - `/` · Sesión de consejería de pareja gratuita (15 min). Formulario por pasos: contacto → situación →
   qué pasa → quién busca ayuda → urgencia → disposición a invertir → Calendly.
@@ -14,7 +14,7 @@ los califican y avisan a Meta para que las campañas optimicen hacia quien sí a
 - Calificación en el servidor (`lib/leads/calificacion.ts`): "Por ahora prefiero opciones gratuitas" ⇒ frío.
 - Meta: pixel (`lib/meta/pixel.ts`) + API de Conversiones (`lib/meta/capi.ts`) con el mismo `event_id`
   (`lead-<id>`, `schedule-<id>`, `purchase-<id>`). Lead solo para calificado y tibio; frío ⇒ `LeadNoCalificado`.
-  Schedule al agendar en Calendly o al marcar "agendó" en el panel; Purchase al marcar "paciente".
+  Schedule al agendar en Calendly o al marcar "agendó" en el panel; Purchase al marcar "venta" (valor interno `paciente`).
 - Sin Supabase configurado, en desarrollo los contactos se guardan en memoria (`lib/leads/store.ts`).
 
 ## Convenciones

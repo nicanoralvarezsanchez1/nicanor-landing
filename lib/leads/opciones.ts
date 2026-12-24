@@ -18,7 +18,7 @@ export const ESTADO_LABEL: Record<Estado, string> = {
   contactado: "Contactado",
   agendo: "Agendó orientación",
   asistio: "Asistió",
-  paciente: "Paciente",
+  paciente: "Venta", // el valor interno sigue siendo "paciente" (restricción de la base de datos); solo cambia el nombre que se ve
   no_interesa: "No le interesa",
 };
 

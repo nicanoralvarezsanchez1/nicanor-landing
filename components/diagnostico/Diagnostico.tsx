@@ -7,6 +7,8 @@ import { RedireccionWhatsapp } from "@/components/form/RedireccionWhatsapp";
 import {
   CONTACTO_VACIO,
   CamposContacto,
+  CasillaConsentimiento,
+  ERROR_CONSENTIMIENTO,
   Opciones,
   Progreso,
   contactoValido,
@@ -53,6 +55,7 @@ export function Diagnostico() {
   const [pantalla, setPantalla] = useState<Pantalla>({ tipo: "intro" });
   const [respuestas, setRespuestas] = useState<(number | null)[]>(Array(N).fill(null));
   const [contacto, setContacto] = useState<Contacto>(CONTACTO_VACIO);
+  const [acepta, setAcepta] = useState(false);
   const [quien, setQuien] = useState<QuienBusca | null>(null);
   const [disposicion, setDisposicion] = useState<Disposicion | null>(null);
   const [diag, setDiag] = useState<Diag | null>(null);
@@ -82,6 +85,7 @@ export function Diagnostico() {
     e.preventDefault();
     const problema = contactoValido(contacto);
     if (problema) return setError(problema);
+    if (!acepta) return setError(ERROR_CONSENTIMIENTO);
     setError(null);
     if (leadId.current) return setPantalla({ tipo: "quien" });
     setEnviando(true);
@@ -192,11 +196,12 @@ export function Diagnostico() {
           <h2 className={f.pregunta}>Tu resultado está listo</h2>
           <p className={f.ayuda}>Déjame tus datos para mostrártelo y enviarte una recomendación según tu caso.</p>
           <CamposContacto valor={contacto} onCambio={setContacto} />
+          <CasillaConsentimiento marcada={acepta} onCambio={setAcepta} />
           {error && <p className={f.error} role="alert">{error}</p>}
           <button className="btn btn-bloque" type="submit" disabled={enviando}>
             {enviando ? "Guardando…" : "Continuar"}
           </button>
-          <p className={f.privacidad}>Tus datos son confidenciales. Solo los usa Nicanor para contactarte.</p>
+          <p className={f.privacidad}>Tus datos son confidenciales.</p>
         </form>
       )}
 

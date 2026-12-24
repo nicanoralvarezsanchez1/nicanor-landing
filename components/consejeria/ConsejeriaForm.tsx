@@ -6,6 +6,8 @@ import { RedireccionWhatsapp } from "@/components/form/RedireccionWhatsapp";
 import {
   CONTACTO_VACIO,
   CamposFrase,
+  CasillaConsentimiento,
+  ERROR_CONSENTIMIENTO,
   Opciones,
   Progreso,
   contactoValido,
@@ -45,6 +47,7 @@ interface Respuestas {
 export function ConsejeriaForm() {
   const [paso, setPaso] = useState(0);
   const [contacto, setContacto] = useState<Contacto>(CONTACTO_VACIO);
+  const [acepta, setAcepta] = useState(false);
   const [r, setR] = useState<Respuestas>({});
   const [error, setError] = useState<string | null>(null);
   const [enviando, setEnviando] = useState(false);
@@ -57,6 +60,7 @@ export function ConsejeriaForm() {
     e.preventDefault();
     const problema = contactoValido(contacto);
     if (problema) return setError(problema);
+    if (!acepta) return setError(ERROR_CONSENTIMIENTO);
     setError(null);
     // Si vuelve atrás y avanza otra vez, no se crea un segundo registro.
     if (leadId.current) return setPaso(1);
@@ -124,11 +128,12 @@ export function ConsejeriaForm() {
         <form className={s.pantalla} onSubmit={enviarContacto} noValidate>
           <p className={s.subtitulo}>Gratuita · 15 minutos por videollamada</p>
           <CamposFrase valor={contacto} onCambio={setContacto} />
+          <CasillaConsentimiento marcada={acepta} onCambio={setAcepta} />
           {error && <p className={s.error} role="alert">{error}</p>}
           <button className="btn btn-bloque" type="submit" disabled={enviando}>
             {enviando ? "Guardando…" : "Quiero agendar mi sesión"}
           </button>
-          <p className={s.privacidad}>Tus datos son confidenciales. Solo los usa Nicanor para contactarte.</p>
+          <p className={s.privacidad}>Tus datos son confidenciales.</p>
         </form>
       )}
 

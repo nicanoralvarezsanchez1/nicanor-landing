@@ -59,6 +59,9 @@
 
 .error { color: var(--error); font-size: 16px; margin: 4px 0 12px; }
 .privacidad { font-size: 14.5px; color: var(--tinta-suave); margin-top: 14px; }
+.casilla { display: flex; align-items: flex-start; gap: 10px; font-size: 14.5px; line-height: 1.4; color: var(--tinta-suave); margin: 4px 0 14px; cursor: pointer; }
+.casilla input { flex: none; width: 18px; height: 18px; margin-top: 1px; accent-color: var(--primario); cursor: pointer; }
+.casilla a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .volver {
   background: none;
   border: 0;

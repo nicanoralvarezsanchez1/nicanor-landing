@@ -22,7 +22,7 @@ export async function cambiarEstado(leadId: string, estado: Estado) {
   const lead = await getLead(leadId);
   if (!lead || lead.estado === estado) return { ok: true };
 
-  const marcarAgenda = (estado === "agendo" || estado === "asistio" || estado === "paciente") && !lead.agendado_at;
+  const marcarAgenda = (estado === "agendo" || estado === "asistio" || estado === "venta") && !lead.agendado_at;
   await updateLead(leadId, { estado, ...(marcarAgenda && { agendado_at: new Date().toISOString() }) });
   await logEstado(leadId, lead.estado, estado);
 

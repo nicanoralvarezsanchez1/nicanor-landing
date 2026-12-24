@@ -13,7 +13,7 @@ async function exigirSesion() {
 
 /**
  * Cambia el estado de un contacto. Es un registro interno: a Meta no se le
- * informa lo que pasa en el panel (agendó, asistió, paciente). Meta solo recibe
+ * informa lo que pasa en el panel (agendó, asistió, venta). Meta solo recibe
  * el nivel (calificado, tibio o frío) cuando la persona completa el formulario.
  */
 export async function cambiarEstado(leadId: string, estado: Estado) {

@@ -14,7 +14,7 @@ los califican y avisan a Meta el nivel para que las campañas optimicen hacia pr
 - Calificación en el servidor (`lib/leads/calificacion.ts`): "Por ahora prefiero opciones gratuitas" ⇒ frío.
 - Meta: pixel (`lib/meta/pixel.ts`) + API de Conversiones (`lib/meta/capi.ts`) con el mismo `event_id`
   (`lead-<id>`, `prospecto-<id>`). Lead solo para calificado y tibio; frío ⇒ `LeadNoCalificado`.
-  A Meta no se envía agenda, contacto desde el panel ni paciente (sin Schedule ni Purchase; decisión de Nicanor, 22 dic 2026).
+  A Meta no se envía agenda, contacto desde el panel ni venta (sin Schedule ni Purchase; decisión de Nicanor, 22 dic 2026).
 - Sin Supabase configurado, en desarrollo los contactos se guardan en memoria (`lib/leads/store.ts`).
 
 ## Convenciones

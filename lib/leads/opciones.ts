@@ -10,7 +10,7 @@ export type Ruta = (typeof RUTAS)[number];
 export const NIVELES = ["calificado", "tibio", "frio"] as const;
 export type Nivel = (typeof NIVELES)[number];
 
-export const ESTADOS = ["nuevo", "contactado", "agendo", "asistio", "paciente", "no_interesa"] as const;
+export const ESTADOS = ["nuevo", "contactado", "agendo", "asistio", "venta", "no_interesa"] as const;
 export type Estado = (typeof ESTADOS)[number];
 
 export const ESTADO_LABEL: Record<Estado, string> = {
@@ -18,7 +18,7 @@ export const ESTADO_LABEL: Record<Estado, string> = {
   contactado: "Contactado",
   agendo: "Agendó orientación",
   asistio: "Asistió",
-  paciente: "Paciente",
+  venta: "Venta",
   no_interesa: "No le interesa",
 };
 

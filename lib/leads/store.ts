@@ -130,3 +130,10 @@ export async function logEstado(leadId: string, anterior: string, nuevo: string)
 }
 
 export const almacenamiento = configurado ? "supabase" : "memoria";
+
+/** Consulta mínima de solo lectura: no escribe ni devuelve datos de contactos. */
+export async function mantenerActiva(): Promise<boolean> {
+  if (!configurado) return true;
+  const { error } = await supabase().from("leads").select("id", { head: true }).limit(1);
+  return !error;
+}
